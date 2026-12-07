@@ -8,8 +8,124 @@ class NumberGeneratorPage extends StatefulWidget {
 }
 
 class _NumberGeneratorPageState extends State<NumberGeneratorPage> {
+  int correct = 0;
+  int incorrect = 0;
+  int attempts = 0;
+
+  String finalResult = '';
+  
   @override
   Widget build(BuildContext context) {
-    return Scaffold();
+    return Scaffold(
+      appBar: AppBar(
+        toolbarHeight: 85,
+        title: const Padding(
+          padding: EdgeInsets.only(top:8),
+          child: Text('Number Generator'),
+        ),
+        centerTitle: true,
+      ),
+      body: Padding(padding: 
+      EdgeInsets.all(20),
+
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.start,
+        children: [
+          const SizedBox(height: 50),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              SizedBox(
+                width: 125,
+                height: 125,
+                child: ElevatedButton(onPressed: (){},
+                style: ElevatedButton.styleFrom(
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                ),
+             
+               child: Text('number1',
+               style: TextStyle(fontSize: 18),
+               ),
+              ),
+            ),
+
+              const SizedBox(width: 70),
+
+              SizedBox(
+                width: 125,
+                height: 125,
+                child: ElevatedButton(onPressed: (){},
+                style: ElevatedButton.styleFrom(
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                ), 
+                child: Text('number2',
+                style: TextStyle(fontSize: 18),
+                ),
+                ),
+              )
+        ],
+          
+      ),
+      const SizedBox(height: 80),
+
+      Text('Result',
+      style: TextStyle(
+        fontSize: 24,
+        fontWeight: FontWeight.bold,
+      ),
+      ),
+
+      const SizedBox(height: 20),
+      Row(
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        children: [
+          Text('Correct: correct',
+          style: TextStyle(
+            fontSize: 18,
+            color: Colors.green,
+            fontWeight: FontWeight.bold,
+          ),
+          ),
+          Text('Incorrect: incorrect',
+          style: TextStyle(
+            fontSize: 18,
+            color: Colors.red,
+            fontWeight: FontWeight.bold,
+          ),)
+        ],
+      ),
+
+      const SizedBox(height: 25),
+      if (finalResult.isNotEmpty)
+      Text(finalResult,
+      style: TextStyle(
+        fontSize: 24,
+        fontWeight: FontWeight.bold,
+      ),
+      ),
+
+      const SizedBox(height: 20),
+      Text('Attempts: $attempts/10',
+      style: TextStyle(
+        fontSize: 17,
+      ),
+      ),
+
+      SizedBox(height: 25),
+
+      ElevatedButton(onPressed: (){},
+       child: Text('Reset',
+       style: TextStyle(fontSize: 18),
+       ),
+       ),
+
+        ],
+      ),
+      ),
+    );
   }
 }

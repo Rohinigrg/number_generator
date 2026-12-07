@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:number_generator/pages/number_generator_page.dart';
 
 class MyApp extends StatelessWidget {
   const new({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return MaterialApp(
+      home: NumberGeneratorPage(),
+    );
   }
 }
