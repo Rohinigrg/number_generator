@@ -70,6 +70,9 @@ class _NumberGeneratorPageState extends State<NumberGeneratorPage> {
                 height: 125,
                 child: ElevatedButton(onPressed:game.attempts<10
                 ? (){
+                  setState(() {
+                    game.checkAnswer(game.number2);
+                  });
                 }
                 :null,
                 style: ElevatedButton.styleFrom(
