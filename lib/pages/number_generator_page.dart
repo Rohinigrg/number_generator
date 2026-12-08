@@ -1,3 +1,4 @@
+import 'package:number_generator/models/num_generator_model.dart';
 import 'package:flutter/material.dart';
 
 class NumberGeneratorPage extends StatefulWidget {
@@ -8,11 +9,13 @@ class NumberGeneratorPage extends StatefulWidget {
 }
 
 class _NumberGeneratorPageState extends State<NumberGeneratorPage> {
-  int correct = 0;
-  int incorrect = 0;
-  int attempts = 0;
-
-  String finalResult = '';
+  NumberGeneratorModel game = NumberGeneratorModel();
+ 
+  @override
+ void initState() {
+  super.initState();
+  game.generateNumbers();
+}
   
   @override
   Widget build(BuildContext context) {
@@ -41,14 +44,17 @@ class _NumberGeneratorPageState extends State<NumberGeneratorPage> {
               SizedBox(
                 width: 125,
                 height: 125,
-                child: ElevatedButton(onPressed: (){},
+                child: ElevatedButton(onPressed:game.attempts < 10
+                ? (){
+                }
+                :null,
                 style: ElevatedButton.styleFrom(
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10),
                   ),
                 ),
              
-               child: Text('number1',
+               child: Text('${game.number1}',
                style: TextStyle(fontSize: 18),
                ),
               ),
@@ -59,13 +65,16 @@ class _NumberGeneratorPageState extends State<NumberGeneratorPage> {
               SizedBox(
                 width: 125,
                 height: 125,
-                child: ElevatedButton(onPressed: (){},
+                child: ElevatedButton(onPressed:game.attempts<10
+                ? (){
+                }
+                :null,
                 style: ElevatedButton.styleFrom(
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10),
                   ),
                 ), 
-                child: Text('number2',
+                child: Text('${game.number2}',
                 style: TextStyle(fontSize: 18),
                 ),
                 ),
@@ -86,14 +95,14 @@ class _NumberGeneratorPageState extends State<NumberGeneratorPage> {
       Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
-          Text('Correct: correct',
+          Text('Correct: ${game.correct}',
           style: TextStyle(
             fontSize: 18,
             color: Colors.green,
             fontWeight: FontWeight.bold,
           ),
           ),
-          Text('Incorrect: incorrect',
+          Text('Incorrect: ${game.incorrect}',
           style: TextStyle(
             fontSize: 18,
             color: Colors.red,
@@ -103,17 +112,17 @@ class _NumberGeneratorPageState extends State<NumberGeneratorPage> {
       ),
 
       const SizedBox(height: 25),
-      if (attempts==10)
-      Text(
-          finalResult,
-          style: TextStyle(
-          fontSize: 24,
-          fontWeight: FontWeight.bold,
-       ),
-      ),
+      if (game.attempts==10)
+      //Text(
+        //result
+          //style: TextStyle(
+          //fontSize: 24,
+          //fontWeight: FontWeight.bold,
+       //),
+      //),
 
       const SizedBox(height: 20),
-      Text('Attempts: $attempts/10',
+      Text('Attempts: ${game.attempts}/10',
       style: TextStyle(
         fontSize: 17,
       ),
@@ -121,7 +130,9 @@ class _NumberGeneratorPageState extends State<NumberGeneratorPage> {
 
       SizedBox(height: 25),
 
-      ElevatedButton(onPressed: (){},
+      ElevatedButton(onPressed: (){
+       
+      },
        child: Text('Reset',
        style: TextStyle(fontSize: 18),
        ),
