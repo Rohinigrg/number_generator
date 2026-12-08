@@ -37,5 +37,19 @@ if (selectedNumber == max(number1, number2)){    correct++;
   }
 }
 
+String getResult() {
+  if (correct > incorrect) {
+    return 'You Won!';
+  } else {
+    return 'You Lost!';
+  }
+}
 
+void resetGame() {
+  correct = 0;
+  incorrect = 0;
+  attempts = 0;
+
+  generateNumbers();
+}
 }

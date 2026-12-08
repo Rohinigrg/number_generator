@@ -46,6 +46,9 @@ class _NumberGeneratorPageState extends State<NumberGeneratorPage> {
                 height: 125,
                 child: ElevatedButton(onPressed:game.attempts < 10
                 ? (){
+                  setState(() {
+                    game.checkAnswer(game.number1);
+                  });
                 }
                 :null,
                 style: ElevatedButton.styleFrom(
@@ -113,13 +116,13 @@ class _NumberGeneratorPageState extends State<NumberGeneratorPage> {
 
       const SizedBox(height: 25),
       if (game.attempts==10)
-      //Text(
-        //result
-          //style: TextStyle(
-          //fontSize: 24,
-          //fontWeight: FontWeight.bold,
-       //),
-      //),
+      Text(
+         game.getResult(),
+          style: TextStyle(
+          fontSize: 24,
+          fontWeight: FontWeight.bold,
+       ),
+      ),
 
       const SizedBox(height: 20),
       Text('Attempts: ${game.attempts}/10',
@@ -131,7 +134,9 @@ class _NumberGeneratorPageState extends State<NumberGeneratorPage> {
       SizedBox(height: 25),
 
       ElevatedButton(onPressed: (){
-       
+        setState(() {
+          game.resetGame();
+        });
       },
        child: Text('Reset',
        style: TextStyle(fontSize: 18),
