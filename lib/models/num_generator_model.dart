@@ -20,4 +20,22 @@ class NumberGeneratorModel {
     }
   }
 
+void checkAnswer(int selectedNumber) {
+  if (attempts >= 10) {
+    return;
+  }
+
+if (selectedNumber == max(number1, number2)){    correct++;
+  } else {
+    incorrect++;
+  }
+
+  attempts++;
+
+  if (attempts < 10) {
+    generateNumbers();
+  }
+}
+
+
 }
