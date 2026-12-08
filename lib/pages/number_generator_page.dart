@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class NumberGeneratorPage extends StatefulWidget {
-  const new({super.key});
+  const NumberGeneratorPage({super.key});
 
   @override
   State<NumberGeneratorPage> createState() => _NumberGeneratorPageState();
@@ -21,7 +21,10 @@ class _NumberGeneratorPageState extends State<NumberGeneratorPage> {
         toolbarHeight: 85,
         title: const Padding(
           padding: EdgeInsets.only(top:8),
-          child: Text('Number Generator'),
+          child: Text('Number Generator',
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+          ),),
         ),
         centerTitle: true,
       ),
@@ -100,12 +103,13 @@ class _NumberGeneratorPageState extends State<NumberGeneratorPage> {
       ),
 
       const SizedBox(height: 25),
-      if (finalResult.isNotEmpty)
-      Text(finalResult,
-      style: TextStyle(
-        fontSize: 24,
-        fontWeight: FontWeight.bold,
-      ),
+      if (attempts==10)
+      Text(
+          finalResult,
+          style: TextStyle(
+          fontSize: 24,
+          fontWeight: FontWeight.bold,
+       ),
       ),
 
       const SizedBox(height: 20),
